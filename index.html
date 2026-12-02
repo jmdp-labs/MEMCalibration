@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>MEM Calibration Adjustments</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0b1623;
+    color:white;
+    font-family:Segoe UI,sans-serif;
+    padding:20px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#89a6c7;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#152536;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+}
+
+.section-title{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+/* MACHINE LAYOUT */
+
+.machine-layout{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px 120px;
+    padding:50px 30px;
+}
+
+.machine-layout::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:#6785a5;
+    transform:translateX(-50%);
+}
+
+.machine-layout::after{
+    content:"CENTRE LINE";
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    color:#a9c3de;
+    background:#152536;
+    padding:0 15px;
+    font-weight:bold;
+}
+
+.machine-item{
+    background:#0e1c2a;
+    padding:20px;
+    border-radius:15px;
+}
+
+.machine-item h3{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.input-group{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    margin-bottom:10px;
+}
+
+.input-group button{
+    width:45px;
+    height:45px;
+    border:none;
+    background:#2e7dff;
+    color:white;
+    border-radius:8px;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.position-input{
+    width:120px;
+    text-align:center;
+    padding:8px;
+    font-size:22px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    background:#08111a;
+    color:white;
+}
+
+.position-value{
+    text-align:center;
+    font-size:32px;
+    color:#ffd54f;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.scale{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.sign{
+    width:45px;
+    height:35px;
+    border-radius:18px;
+    background:#4cc96a;
+    color:black;
+    font-weight:bold;
+    font-size:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.track{
+    flex:1;
+    height:18px;
+    background:#40556a;
+    border-radius:12px;
+    position:relative;
+}
+
+.marker{
+    position:absolute;
+    top:50%;
+    width:22px;
+    height:22px;
+    background:#ffc800;
+    border-radius:50%;
+    border:3px solid white;
+    transform:translate(-50%,-50%);
+}
+
+.scale-labels{
+    display:flex;
+    justify-content:space-between;
+    margin-top:8px;
+    color:#9bb7d3;
+    font-size:12px;
+}
+
+/* MEASUREMENTS */
+
+.measurements{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.measure-box{
+    background:#0e1c2a;
+    padding:20px;
+    border-radius:15px;
+}
+
+.measure-box h3{
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.measure-box label{
+    display:block;
+    margin-bottom:5px;
+}
+
+.measure-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#08111a;
+    color:white;
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+/* ADJUSTMENTS */
+
+.adjustments{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.adjust-card{
+    background:#0e1c2a;
+    border:2px solid #e0b321;
+    border-radius:15px;
+    text-align:center;
+    padding:20px;
+}
+
+.adjust-card h3{
+    margin-bottom:10px;
+}
+
+.adjust-value{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.green{color:#53d569;}
+.red{color:#ff6666;}
+.white{color:white;}
+
+@media(max-width:1000px){
+
+.machine-layout{
+    grid-template-columns:1fr;
+}
+
+.machine-layout::before,
+.machine-layout::after{
+    display:none;
+}
+
+.measurements{
+    grid-template-columns:1fr;
+}
+
+.adjustments{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#0b1623">
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes">
+
+<meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent">
+
+<link
+    rel="apple-touch-icon"
+    href="icons/icon-192.png">
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>MEM Calibration Adjustments</h1>
+<div class="subtitle">
+Assumes values come from a correctly setup machine.
+</div>
+
+<!-- CURRENT SETTINGS -->
+
+<div class="card">
+
+<div class="section-title">
+1. Current Machine Settings
+</div>
+
+<div class="machine-layout">
+
+<!-- LH SAW -->
+
+<div class="machine-item">
+
+<h3>LH Saw</h3>
+
+<div class="input-group">
+<button onclick="adjust('lhs',-0.5)">−</button>
+<input id="lhs" class="position-input" value="0" oninput="calculate()">
+<button onclick="adjust('lhs',0.5)">+</button>
+</div>
+
+<div id="currLHS" class="position-value">0</div>
+
+<div class="scale">
+<div class="sign">+</div>
+<div class="track">
+<div id="currMarkerLHS" class="marker"></div>
+</div>
+<div class="sign">-</div>
+</div>
+
+<div class="scale-labels">
+<span>+10</span>
+<span>0</span>
+<span>-10</span>
+</div>
+
+</div>
+
+<!-- RH SAW -->
+
+<div class="machine-item">
+
+<h3>RH Saw</h3>
+
+<div class="input-group">
+<button onclick="adjust('rhs',-0.5)">−</button>
+<input id="rhs" class="position-input" value="0" oninput="calculate()">
+<button onclick="adjust('rhs',0.5)">+</button>
+</div>
+
+<div id="currRHS" class="position-value">0</div>
+
+<div class="scale">
+<div class="sign">-</div>
+<div class="track">
+<div id="currMarkerRHS" class="marker"></div>
+</div>
+<div class="sign">+</div>
+</div>
+
+<div class="scale-labels">
+<span>-10</span>
+<span>0</span>
+<span>+10</span>
+</div>
+
+</div>
+
+<!-- LH CHIPPER -->
+
+<div class="machine-item">
+
+<h3>LH Chipper</h3>
+
+<div class="input-group">
+<button onclick="adjust('lhc',-0.5)">−</button>
+<input id="lhc" class="position-input" value="0" oninput="calculate()">
+<button onclick="adjust('lhc',0.5)">+</button>
+</div>
+
+<div id="currLHC" class="position-value">0</div>
+
+<div class="scale">
+<div class="sign">+</div>
+<div class="track">
+<div id="currMarkerLHC" class="marker"></div>
+</div>
+<div class="sign">-</div>
+</div>
+
+<div class="scale-labels">
+<span>+10</span>
+<span>0</span>
+<span>-10</span>
+</div>
+
+</div>
+
+<!-- RH CHIPPER -->
+
+<div class="machine-item">
+
+<h3>RH Chipper</h3>
+
+<div class="input-group">
+<button onclick="adjust('rhc',-0.5)">−</button>
+<input id="rhc" class="position-input" value="0" oninput="calculate()">
+<button onclick="adjust('rhc',0.5)">+</button>
+</div>
+
+<div id="currRHC" class="position-value">0</div>
+
+<div class="scale">
+<div class="sign">-</div>
+<div class="track">
+<div id="currMarkerRHC" class="marker"></div>
+</div>
+<div class="sign">+</div>
+</div>
+
+<div class="scale-labels">
+<span>-10</span>
+<span>0</span>
+<span>+10</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRODUCT MEASUREMENTS -->
+
+<div class="card">
+
+<div class="section-title">2. Product Measurements</div>
+
+<div class="measurements">
+
+<div class="measure-box">
+<h3>LH Board</h3>
+<label>Target</label>
+<input id="tlh" type="number" value="28" oninput="calculate()">
+<label>Actual</label>
+<input id="alh" type="number" value="26" oninput="calculate()">
+</div>
+
+<div class="measure-box">
+<h3>Cant</h3>
+<label>Target</label>
+<input id="tcant" type="number" value="165" oninput="calculate()">
+<label>Actual</label>
+<input id="acant" type="number" value="168" oninput="calculate()">
+</div>
+
+<div class="measure-box">
+<h3>RH Board</h3>
+<label>Target</label>
+<input id="trh" type="number" value="28" oninput="calculate()">
+<label>Actual</label>
+<input id="arh" type="number" value="27" oninput="calculate()">
+</div>
+
+</div>
+
+</div>
+
+<!-- ADJUSTMENTS -->
+
+<div class="card">
+
+<div class="section-title">
+3. Product Adjustments
+</div>
+
+<div class="adjustments">
+
+<div class="adjust-card">
+<h3>LH Chipper</h3>
+<div id="adjLHC" class="adjust-value">0</div>
+</div>
+
+<div class="adjust-card">
+<h3>LH Saw</h3>
+<div id="adjLHS" class="adjust-value">0</div>
+</div>
+
+<div class="adjust-card">
+<h3>RH Saw</h3>
+<div id="adjRHS" class="adjust-value">0</div>
+</div>
+
+<div class="adjust-card">
+<h3>RH Chipper</h3>
+<div id="adjRHC" class="adjust-value">0</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="card">
+
+<div class="section-title">
+4. Final Machine Settings
+</div>
+
+<div class="machine-layout">
+
+<div class="machine-item">
+<h3>LH Saw</h3>
+<div id="finalLHS" class="position-value">0</div>
+<div class="scale">
+<div class="sign">+</div>
+<div class="track"><div id="finalMarkerLHS" class="marker"></div></div>
+<div class="sign">-</div>
+</div>
+</div>
+
+<div class="machine-item">
+<h3>RH Saw</h3>
+<div id="finalRHS" class="position-value">0</div>
+<div class="scale">
+<div class="sign">-</div>
+<div class="track"><div id="finalMarkerRHS" class="marker"></div></div>
+<div class="sign">+</div>
+</div>
+</div>
+
+<div class="machine-item">
+<h3>LH Chipper</h3>
+<div id="finalLHC" class="position-value">0</div>
+<div class="scale">
+<div class="sign">+</div>
+<div class="track"><div id="finalMarkerLHC" class="marker"></div></div>
+<div class="sign">-</div>
+</div>
+</div>
+
+<div class="machine-item">
+<h3>RH Chipper</h3>
+<div id="finalRHC" class="position-value">0</div>
+<div class="scale">
+<div class="sign">-</div>
+<div class="track"><div id="finalMarkerRHC" class="marker"></div></div>
+<div class="sign">+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function val(id){
+    return parseFloat(document.getElementById(id).value)||0;
+}
+
+function adjust(id,amount){
+
+    const input=document.getElementById(id);
+
+    input.value=
+    (parseFloat(input.value||0)+amount).toFixed(1);
+
+    calculate();
+}
+
+function markerLeft(id,value){
+
+    value=Math.max(-10,Math.min(10,value));
+
+    const position=((10-value)/20)*100;
+
+    document.getElementById(id).style.left=
+    position+"%";
+}
+
+function markerRight(id,value){
+
+    value=Math.max(-10,Math.min(10,value));
+
+    const position=((value+10)/20)*100;
+
+    document.getElementById(id).style.left=
+    position+"%";
+}
+
+function colour(id,value){
+
+    const el=document.getElementById(id);
+
+    el.classList.remove("green","red","white");
+
+    if(value>0) el.classList.add("green");
+    else if(value<0) el.classList.add("red");
+    else el.classList.add("white");
+}
+
+function calculate(){
+
+    const targetOpen=
+        val("tlh")+
+        val("tcant")+
+        val("trh");
+
+    const actualOpen=
+        val("alh")+
+        val("acant")+
+        val("arh");
+
+    const chipAdj=
+        (targetOpen-actualOpen)/2;
+
+    const lhcAdj=chipAdj;
+    const rhcAdj=chipAdj;
+
+    const lhsAdj=
+        (val("alh")+lhcAdj)-val("tlh");
+
+    const rhsAdj=
+        (val("arh")+rhcAdj)-val("trh");
+
+    document.getElementById("adjLHC").innerHTML=lhcAdj.toFixed(1);
+    document.getElementById("adjLHS").innerHTML=lhsAdj.toFixed(1);
+    document.getElementById("adjRHS").innerHTML=rhsAdj.toFixed(1);
+    document.getElementById("adjRHC").innerHTML=rhcAdj.toFixed(1);
+
+    colour("adjLHC",lhcAdj);
+    colour("adjLHS",lhsAdj);
+    colour("adjRHS",rhsAdj);
+    colour("adjRHC",rhcAdj);
+
+    const finalLHS=val("lhs")+lhsAdj;
+    const finalRHS=val("rhs")+rhsAdj;
+    const finalLHC=val("lhc")+lhcAdj;
+    const finalRHC=val("rhc")+rhcAdj;
+
+    document.getElementById("currLHS").innerHTML=val("lhs").toFixed(1);
+    document.getElementById("currRHS").innerHTML=val("rhs").toFixed(1);
+    document.getElementById("currLHC").innerHTML=val("lhc").toFixed(1);
+    document.getElementById("currRHC").innerHTML=val("rhc").toFixed(1);
+
+    document.getElementById("finalLHS").innerHTML=finalLHS.toFixed(1);
+    document.getElementById("finalRHS").innerHTML=finalRHS.toFixed(1);
+    document.getElementById("finalLHC").innerHTML=finalLHC.toFixed(1);
+    document.getElementById("finalRHC").innerHTML=finalRHC.toFixed(1);
+
+    markerLeft("currMarkerLHS",val("lhs"));
+    markerLeft("currMarkerLHC",val("lhc"));
+
+    markerRight("currMarkerRHS",val("rhs"));
+    markerRight("currMarkerRHC",val("rhc"));
+
+    markerLeft("finalMarkerLHS",finalLHS);
+    markerLeft("finalMarkerLHC",finalLHC);
+
+    markerRight("finalMarkerRHS",finalRHS);
+    markerRight("finalMarkerRHC",finalRHC);
+}
+
+calculate();
+
+</script>
+
+<script src="sw-register.js"></script>
+
+<script>
+
+let deferredPrompt;
+
+window.addEventListener(
+    "beforeinstallprompt",
+    e => {
+
+        e.preventDefault();
+
+        deferredPrompt = e;
+
+        showInstallButton();
+
+    });
+
+function showInstallButton(){
+
+    const btn =
+    document.createElement("button");
+
+    btn.innerHTML =
+    "Install MEM Calibration";
+
+    btn.style.position="fixed";
+    btn.style.bottom="20px";
+    btn.style.right="20px";
+    btn.style.zIndex="1000";
+    btn.style.padding="15px";
+    btn.style.fontSize="18px";
+
+    document.body.appendChild(btn);
+
+    btn.onclick = async ()=>{
+
+        deferredPrompt.prompt();
+
+        await deferredPrompt.userChoice;
+
+        btn.remove();
+
+    };
+
+}
+
+</script>
+
+
+</body>
+</html>
